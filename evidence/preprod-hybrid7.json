@@ -1,0 +1,145 @@
+{
+  "profile": "qvitrn-hybrid-7",
+  "status": "pass",
+  "network": "preprod",
+  "transport": "wss://rpc.preprod.shielded.tools",
+  "indexer": "https://indexer.preprod.shielded.tools/api/v4/graphql",
+  "circuitChainLiteral": "midnight-preview",
+  "proof": "elliptic-curve zk-SNARK",
+  "mlDsaOnChain": false,
+  "endToEndPostQuantum": false,
+  "mainnet": false,
+  "level": "L4",
+  "address": "4118b4ae33b7092e817143d19490154e5f6f893f31ba1b0fc2c0dcdc0a446d4d",
+  "deployTx": "00f6e0a93b5c02ca8ffdd786c06e3bd7e15c45b0571052e9f516897ac4e065583b",
+  "block": 3844461,
+  "steps": [
+    {
+      "id": 1,
+      "name": "baseline",
+      "status": "pass",
+      "tx": "00f6e0a93b5c02ca8ffdd786c06e3bd7e15c45b0571052e9f516897ac4e065583b",
+      "handoffTx": "0013bf3ed9f5387d0a0d56f889ef49b04b9bf91ad95bb6116d800f11cf769b6af1",
+      "ops": [
+        {
+          "op": "register",
+          "who": "minter",
+          "tx": "00b17f8ee994370fb91129ac746a3c35568a640775262d8e775581de6cc223c26a"
+        },
+        {
+          "op": "register",
+          "who": "holder",
+          "tx": "00b2d8b44382eb3b25cb0e332e8eabfd390031578a97bada8959c6ef078a58e908"
+        },
+        {
+          "op": "issue",
+          "tx": "00c9203829a814aa2cd16cadd114844a2ae7539b108a5b128c083779961b3571c8"
+        },
+        {
+          "op": "transfer",
+          "tx": "0037543055dcdd065374676ed81793d164217d59d5c878e89626d2b709c3debc1f"
+        },
+        {
+          "op": "nft-mint",
+          "tx": "006867822f8b0040c3ec0c26546d93afc1d35c66cea88f94162d95a24a2d049db4"
+        },
+        {
+          "op": "sft-mint",
+          "tx": "002504b4805d10aa07ccb01aa6c6fb0a9d2c163ea3c7b3553c8746f7d4a1aede2b"
+        },
+        {
+          "op": "data-set",
+          "tx": "0064d5f90bd0647c705b37f9c23d41b55204b0892cf291f3e47c39dfcc200f4243"
+        },
+        {
+          "op": "transfer",
+          "tx": "00e3a3bbc234f9c8ba4ac0afa56d680459e03b24e97e93cde66f14b31332724d91"
+        },
+        {
+          "op": "transfer",
+          "tx": "00f90836373ed1edd3d6999ad475e195c5186355d4f08887d6e5bf1d3d96e76a9b"
+        }
+      ],
+      "address": "4118b4ae33b7092e817143d19490154e5f6f893f31ba1b0fc2c0dcdc0a446d4d",
+      "appHash": "c84df84baf6c97baa297e1917411a862d6f6ca4f0383487f9aa20f1832917026",
+      "accountIds": [
+        "f112380784eff7139dbc7be72579e9a839636d1f16a18ee07a2d752814865105",
+        "54e173cce16ad259d111b430d337f002bc153a9d9341466562a305ffa3886166"
+      ]
+    },
+    {
+      "id": 2,
+      "name": "variant-build",
+      "status": "pass",
+      "level": "L2",
+      "original": {
+        "register": "e88e2c695d1acd70a988d454c99176aef287503e2edd813ab79b0d90a5a0aa77",
+        "spend": "1098de3b1bd28f302d84f7fd19ceddcd7bfc5d8ab34b689d6ac386f2ae7d7bbf",
+        "exit": "2c29546f31d85a06e23f44bb58b0d3ae39d45deed3771b69c3958f08f0bc82ef"
+      },
+      "variant": {
+        "register": "fd1f2028245894e1eecff7646436c128eb2a421435c120052c42f6e10cd13cb0",
+        "spend": "842ad806489a79af6e0ce8bc31f0ac5d53872834270a7bf56856b321ec61017d",
+        "exit": "b1ccf1e48e274858b4fc97b9ad31331dfd9918aba674414464df5121f87f19b8"
+      },
+      "note": "same arguments and ledger layout; one extra witness constraint in register, spend, and exit"
+    },
+    {
+      "id": 3,
+      "name": "one-key-refused",
+      "status": "pass",
+      "detail": "Transaction submission error"
+    },
+    {
+      "id": 4,
+      "name": "replace",
+      "status": "pass",
+      "tx": "00c05531c19de8d91b96f183578a9fbd32bc8a16f64502e5c16d527fb5922f6d0d"
+    },
+    {
+      "id": 5,
+      "name": "verify-after",
+      "status": "pass",
+      "appHash": "c84df84baf6c97baa297e1917411a862d6f6ca4f0383487f9aa20f1832917026",
+      "unchanged": true,
+      "oldArtifacts": "proveTx rejected the transaction (circuit 'spend'). The provider's own failure is on `cause`, with its message redacted of anything that could carry transaction or witness material; read the provider's own logs for the unredacted detail. | Error: 'check' returned an error: ZKArtifactNotFoundError: N",
+      "newSpendTx": "00e3a3bbc234f9c8ba4ac0afa56d680459e03b24e97e93cde66f14b31332724d91",
+      "recoveredFromSeed": true
+    },
+    {
+      "id": 6,
+      "name": "rollback",
+      "status": "pass",
+      "tx": "0048151041223955643bfb68c925a7449e0b42e24b98a0ca5599932a719e4724dd",
+      "oldSpendTx": "00f90836373ed1edd3d6999ad475e195c5186355d4f08887d6e5bf1d3d96e76a9b",
+      "stateAfterReplaceStillThere": true
+    },
+    {
+      "id": 7,
+      "name": "authority-rotation",
+      "status": "pass",
+      "tx": "007a91171d5deca32de13595c7fbf437b74483f0e5fa8c2dbe419a7cc81d75da4d",
+      "counter": 4,
+      "threshold": 2,
+      "length": 3
+    },
+    {
+      "id": 8,
+      "name": "empty-committee-contrast",
+      "address": "2340ac5c3155ed52edfce0c6ce4816d1768d88343c56a7447a25fd17a0e3ca29",
+      "lockTx": "00d9b600c1af94624b1cd49d81b14f4dfd70469eb48ac1c4ae445121acc4482062",
+      "status": "pass",
+      "detail": "Transaction submission error"
+    },
+    {
+      "id": 9,
+      "name": "client-follow",
+      "status": "pass",
+      "replaced": "qvitrn-hybrid-7b",
+      "rolledBack": "qvitrn-hybrid-7"
+    }
+  ],
+  "secrets": "none",
+  "run": 49395278106,
+  "publicClaim": "Verifier-agility shield on Midnight Preprod. Keccak-256 preimage plus classical Ed25519. Compact proof is an elliptic-curve zk-SNARK. Not ML-DSA. Not end-to-end post-quantum. Not mainnet."
+}

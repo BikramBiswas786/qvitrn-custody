@@ -1,6 +1,16 @@
 {
   "name": "qvitrn-custody",
-  "version": "0.0.0",
+  "version": "1.0.0",
   "private": true,
-  "description": "Scaffold only. No product features. Brand, entity, license, and pricing are still owner choices."
+  "description": "Standalone Q-VITRN Treasury Continuity Pilot Tool: simulates governed crypto-agile treasury custody, dead-operator recovery (Aiken v0.2.0 Winternitz blake2b-256 + ML-DSA-65 off-chain custody + Midnight keel_heartbeat.compact), and 2-of-3 hybrid-7 verifier-key rotation.",
+  "type": "module",
+  "engines": {
+    "node": ">=22.0.0"
+  },
+  "scripts": {
+    "simulate": "node simulate.mjs",
+    "verify-live": "node verify-live.mjs",
+    "verify-bundle": "node verify-bundle.mjs",
+    "test": "node --test test/treasury-continuity.test.mjs"
+  }
 }
