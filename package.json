@@ -11,6 +11,7 @@
     "simulate": "node simulate.mjs",
     "verify-live": "node verify-live.mjs",
     "verify-bundle": "node verify-bundle.mjs",
-    "test": "node --test test/treasury-continuity.test.mjs"
+    "test": "node --test test/*.test.mjs",
+    "build-web": "node build-web.mjs"
   }
 }
