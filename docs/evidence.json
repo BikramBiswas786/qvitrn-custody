@@ -1,0 +1,131 @@
+{
+  "schemaVersion": "qvitrn-treasury-continuity-rehearsal-v1",
+  "deterministic": true,
+  "readOnly": true,
+  "status": "pass",
+  "claims": {
+    "networkScope": "midnight-preprod-preview-and-cardano-preprod-only",
+    "proofSystem": "elliptic-curve zk-SNARK",
+    "signatureScheme": "Midnight: classical Ed25519 committee + Keccak-256 spend; Cardano Keel: Aiken v0.2.0 Winternitz blake2b-256 cold recovery + Ed25519 hot path + off-chain ML-DSA-65 custody (off-chain/scripts/pq.mjs)",
+    "mlDsaOnChain": false,
+    "endToEndPostQuantum": false,
+    "mainnet": false,
+    "auditGateRequiredBeforeMainnet": true
+  },
+  "drill": {
+    "treasuryName": "Q-VITRN Treasury Continuity Pilot (Testnet)",
+    "network": "preprod-and-preview",
+    "threshold": 2,
+    "committeeSize": 3,
+    "signers": [
+      "custodian-alpha",
+      "custodian-beta",
+      "custodian-gamma"
+    ],
+    "lostOperator": "custodian-gamma",
+    "recoverySigners": [
+      "custodian-alpha",
+      "custodian-beta"
+    ],
+    "quorumSatisfied": true,
+    "startingCounter": 0,
+    "finalCounter": 4,
+    "initialVerifierKeyId": "vk-hybrid7-v1",
+    "rotatedVerifierKeyId": "vk-hybrid7-v2",
+    "steps": [
+      {
+        "step": 1,
+        "action": "Deploy 2-of-3 hybrid-7 treasury with initial Ed25519 committee and Keccak-256 spend path",
+        "counter": 0,
+        "status": "pass"
+      },
+      {
+        "step": 2,
+        "action": "Simulate loss of custodian-gamma (dead-operator event) and Cardano Preprod Keel silence window",
+        "counter": 1,
+        "status": "pass"
+      },
+      {
+        "step": 3,
+        "action": "Execute Aiken v0.2.0 Winternitz blake2b-256 recovery leaf and off-chain ML-DSA-65 custody seal",
+        "counter": 2,
+        "status": "pass"
+      },
+      {
+        "step": 4,
+        "action": "Execute 2-of-3 committee quorum recovery + verifier-key rotation (vk-hybrid7-v1 -> vk-hybrid7-v2)",
+        "counter": 3,
+        "status": "pass"
+      },
+      {
+        "step": 5,
+        "action": "Bind Midnight keel_heartbeat.compact attestKeel receipt and verify counter monotonicity + tamper-evident SHA-256 bundle",
+        "counter": 4,
+        "status": "pass"
+      }
+    ]
+  },
+  "recordedEvidence": {
+    "hybrid7Preprod": {
+      "runId": 49395278106,
+      "block": 3844461,
+      "stepsTotal": 9,
+      "stepsPassed": 9
+    },
+    "preprodSuite": {
+      "runId": 49734027026,
+      "profilesTotal": 6
+    }
+  },
+  "keelCardanoEvidence": {
+    "sourceRepo": "BikramBiswas786/receipt-escrow",
+    "network": "cardano-preprod",
+    "validatorVersion": "Aiken v0.2.0 Winternitz blake2b-256",
+    "lockTx": "75819d8447ff02e3966e9c88db18975fc8dddc5388ce5325c4295f6413f0986d",
+    "recoverTx": "02b499a70d0cf236868052aab0477d49c4038c2f920fe10a698b7b94c64b4919",
+    "lovelace": 21000000,
+    "keelDigest": "faaffac2408b90269b4b997cbaefc5e255271aa2a376858d9242cc0c318f260f",
+    "midnightBound": "08a36527c0e57804c42e126e2a9bffddb0379e0058898277e8bf3bd99d400fe4",
+    "recomputedMidnightBound": "08a36527c0e57804c42e126e2a9bffddb0379e0058898277e8bf3bd99d400fe4",
+    "recomputedMidnightBoundMatch": true,
+    "firewallHash": "6a952eb45a1c2ed0fccabaf78b1cd9fbbf77f6c07c3cd2101eb3e201",
+    "firewallAddress": "addr_test1wp4f2t45tgwza58ue2a00zcum8am7alkcp7re5ssr6e7yqg9y6x24",
+    "continuityAddress": "addr_test1wr93lfcfcmakznaf8vjr43ms5tp44nwhzps3nrdjch97uysfwuul6",
+    "holdTx": "fb01766b846be849b31e2961eed63fdd2c40dc70f1c8ae9b6d98a111ffa74411",
+    "mldsaScript": "off-chain/scripts/pq.mjs",
+    "mldsaAlg": "ML-DSA-65",
+    "mldsaCommit": "a8a3f7f99fb925723213cfe6ab6190cf436d479bd415a9b36d087cd5fcf1685b",
+    "keelHeartbeatContractSource": "midnight/keel_heartbeat.compact",
+    "keelAttestContract": "d4f43d2419315eab704dae64872607ef491c5be633915bdf7d525c25854a3fb2",
+    "keelAttestDeployTx": "00cf5311e9af72e483916870b8699631460e8ff01a22b0ccafeaa33b77d3d84cb5",
+    "keelAttestTx": "004476116daddee9864ad9757d5157aab455d1c2e1c838f4ba0e0f7d61fe723cea"
+  },
+  "manifest": {
+    "algorithm": "sha256",
+    "reportFile": "treasury-drill-report.md",
+    "reportSha256": "9b60660d98b52e4e67a491dd97593dce5d5010935b218b1cdb8d6be335f58f5c",
+    "sources": [
+      {
+        "file": "evidence/preprod-hybrid7.json",
+        "sha256": "f5affbe1762ddab970755fb5fe368491130cd7c37da9b01cbcde9e2d61339c08"
+      },
+      {
+        "file": "evidence/preprod-suite.json",
+        "sha256": "15071cc8f9bfce8e5a87fc79f778867326cde033ec8db0f2841538726cd6d81c"
+      },
+      {
+        "file": "evidence/usable-open.json",
+        "sha256": "5c502f9887eb52bdc9691b7a8cbf9aa017f53ae8c07c85e72b838ae276dbda4d"
+      },
+      {
+        "file": "evidence/firewall-v2-preprod.json",
+        "sha256": "25fa2658721c32915c148b1eb533b6f06a03f3ff017136ec4ea29354193d57c8"
+      },
+      {
+        "file": "evidence/keel-attest-v2.json",
+        "sha256": "1107be7532065ce41d0bd7669cfb3f9acd4fbd2dc84d0547a15dc1abb1afbbd5"
+      }
+    ]
+  },
+  "manifestSha256": "b5c62ad0c7caf8a01a5ac2416ddb7a949c344ce0f1658fc3c319efa8391ea124"
+}
